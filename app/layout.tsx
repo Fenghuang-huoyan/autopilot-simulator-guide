@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Fredoka } from "next/font/google";
 import { site } from "@/config/site.config";
 import { Nav, Footer } from "@/components/Chrome";
 import "./globals.css";
 
-const display = Fredoka({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display" });
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -30,7 +28,7 @@ function themeVars() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.i18n.defaultLocale} className={display.variable}>
+    <html lang={site.i18n.defaultLocale}>
       <head><style dangerouslySetInnerHTML={{ __html: themeVars() }} /></head>
       <body className="bg-[hsl(var(--bg))] text-[hsl(var(--fg))] antialiased">
         <Nav />
